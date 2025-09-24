@@ -1,0 +1,6 @@
+RewriteEngine On
+RewriteRule ^(app)([^\.php].*)$ $1.php$2
+ErrorDocument 404 /app.php
+<Files "migrations.php">
+  Require all denied
+</Files>

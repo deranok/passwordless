@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Passwordless</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body > * {
+      -u-px-xs-5-pc -u-px-md-10-pc -u-px-lg-15-pc -u-mx-auto
+    }
+  </style>
+  <script src="/vendor/htmx.min.js"></script>
+</head>
+
+<body class="-u-m-0"  style="background-color: #edf0f0;">
+  <nav class="-u-px-xs-4 -u-px-md-8 -u-py-2" style="background-color: var(--dark-1);">
+    <h1 class="-u-fsize-6 -u-px-0"><a href="/" style="text-decoration: none; color: var(--light-1);">Password<span style="color: var(--brand-1);">less</span></a></h1>
+  </nav>
+  <section id="hero_section" class="-u-px-xs-3 -u-pt-xs-1 -u-pb-xs-1 -u-px-5-pc -u-pt-5 -u-pb-5" style="background-color: var(--dark-1);">
+    <div style="color: var(--light-1);" class="">
+      <h2 class="-u-fsize-xs-8 -u-fsize-md-9 -u-my-0" style="text-align: center;"><span class="" style="line-height: 97.5%;">Password freedom,</span><span class="">&nbsp;</span><span class="" style="color: var(--brand-1);">now.</span></h2>
+      <p class="-u-mt-5 -u-mb-7 -u-fsize-4" style="text-align: center;">Yes, it is possible. Websites do not need passwords for user authentication.</p>
+      
+      <form hx-post="/app/send_link" hx-target="this" hx-swap="none" id="send_link_form" name="login" class="-u-w-xs-100-pc -u-w-md-85-pc -u-w-lg-50-pc -u-mx-auto -u-mt-xs-5 -u-mb-xs-7 -u-mt-md-9 -u-mb-md-9 -u-px-xs-5 -u-py-xs-5 -u-px-md-5 -u-py-md-3 -u-px-lg-7 -u-py-lg-6 -u-by-1 -u-bl-1 -u-br-1 -u-bs-solid" style="border-color: #59988b; box-sizing: border-box; color: #59988b;">
+        <div class="-u-d-flex -u-justify-between">
+          <label for="email" class="-u-fsize-3" style="">Login with your email</label>
+          <div id="sending_link_status" hx-swap="none" class="-u-d-none"></div>
+        </div>
+        <div class="-u-d-flex -u-mt-2 -u-mb-3">
+          <div class="-u-by-1 -u-bl-1 -u-br-0 -u-bs-solid -u-d-flex -u-p-0 -u-w-70-pc">
+            <label for="email" class="-u-align-center -u-w-5 -u-bs-solid -u-b-0 -u-br-1 -u-p-2 -u-d-inline" style="line-height: 0px; fill: var(--brand-1);"><svg xmlns="http://www.w3.org/2000/svg" id="arrow-circle-down" viewBox="0 0 24 24"><path d="M21.5,2H2.5C1.122,2,0,3.122,0,4.5V22H24V4.5c0-1.378-1.122-2.5-2.5-2.5ZM2.5,3H21.5c.534,0,1,.282,1.266,.703L14.494,11.975c-.662,.661-1.54,1.025-2.479,1.025h-.017c-.914-.017-1.826-.36-2.492-1.025L1.234,3.703c.266-.421,.732-.703,1.266-.703ZM1,21V4.883l7.799,7.799c.851,.851,1.98,1.318,3.177,1.318h.044c1.202,0,2.331-.467,3.182-1.318l7.799-7.799V21H1Z"/></svg></label>
+            <input type="email" name="email" placeholder="youremail@abc.com" required id="email" class="focus:no-border -u-b-0 -u-p-0 -u-w-100-pc -u-pl-4" style="background-color: var(--dark-1); color: var(--light-1);"/>
+          </div><div class="-u-w-30-pc" style="background-color: var(--brand-1);">
+            <input id="login_submit" type="submit" value="Login" class="-u-brad-0 -u-bs-solid -u-by-1 -u-bl-1 -u-br-1 -u-w-100-pc hover:cursor-pointer -u-fw-7" style="height: 100%; color: var(--dark-1); border-color: #59988b;"/>
+          </div>
+        </div>
+        <div class="-u-by-0 -u-br-0 -u-bl-0 -u-bs-solid -u-pl-0 -u-py-0 -u-bl-col-jadegrass-8 -u-d-flex">
+          <div class="-u-w-5 -u-mr-1 -u-d-flex -u-align-start">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="-u-w-3" style="height: var(--u-s-5); fill: #59988b;"><path d="m13,7c0,.552-.448,1-1,1s-1-.448-1-1,.448-1,1-1,1,.448,1,1Zm11,5C24,5.383,18.617,0,12,0S0,5.383,0,12s5.383,12,12,12h12v-12Zm-1,0v11h-11c-6.065,0-11-4.935-11-11S5.935,1,12,1s11,4.935,11,11Zm-10-.5c0-.827-.673-1.5-1.5-1.5h-2.5v1h2.5c.275,0,.5.225.5.5v7.5h1v-7.5Z"/></svg>
+          </div>
+          <p id="login-status-msg" class="-u-my-0 -u-fsize-2  -u-color-tropical_pool-9">You do not need to create an account. We will create it for you when you click the link sent to your email.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section class="-u-py-7 -b-article-section -u-mx-xs-5 -u-mx-lg-20-pc" id="article_section">
+    <h2 class="">How does it work?</h2>
+    <p class="" style="">This site relies on magic links for authentication. </p>
+    <p>What are those? Ever forgot your password to a website and clicked on the 'forget my password link'? Well, you were probably sent a magic link. </p>
+    <p>Once you click on them, you were allowed to change your password on the site. </p>
+    <p>We use the same mechanism but instead of changing your password, we authenticate you to your account.</p>
+    
+    <h2 class="">So how do I create an account?</h2>
+    <p class="">You do not need to. The login mechanism creates an account automatically.</p>
+    
+    <h2>Well, I want to use different emails to login to the same account</h2>
+    <p>When logged in, enter the email address you want to link and click on the link that gets sent to the linked email address.</p>
+    <p>After linking, both accounts will be merged into one.</p>
+    
+    <h2>Why would anyone do this?</h2>
+    <ul>
+      <li>No password security and backup headaches for both users and services.</li>
+      <li>No possibility of password breaches when there are no passwords ¯\_(ツ)_/¯.</li>
+      <li>Users literally never forget their password.</li>
+      <li>Oh, and you don't need to maintain a separate code for 'forgot password'.</li>
+    </ul>
+    
+    <h2>Why rethink passwords?</h2>
+    <ul>
+      <li>Data breaches can and do occur, both to users and services. You can defend your servers like a fortress but your users might still be on Windows 7.</li>
+      <li>Good passwords are hard to remember. We can rely on password vaults but they are also subject to data loss or in some causes, theft.</li>
+      <li>Users will use weak passwords whenever it is convenient. Don't blame the user for prioritising  convenience.</li>
+      <li>Passwords are the equivalent of a bearer instrument. Anyone who knows it is assumed to be legitimate.</li>
+    </ul>
+    
+    <h2>Well, yes but magic links are not a solution to all the password problems.</h2>
+    <p>True, but it defers authentication to the email provider which provides a number of benefits.</p>
+    <p> In most cases, the email provider has better password protection and authentication mechanisms than myself.</p>
+    <p>Major email providers offer stronger means of authentication, the kind of which would take hours to develop yourself. 
+    <p>By relying on email authentication, we do not need to develop those authentication mechanisms ourselves.</p>
+    
+    <h2>Is this not the same as the obnoxius 'Login with Google/Facebook' popup?</h2>
+    <p>No. That is OAuth2 in action, which also frees you from maintaining passwords but relies on a different mechanism.</p>
+    <p>While solving the password problem to some extend, it perpetuates the sorry state of user tracking and surveilance by big corporations.</p>
+    <p>Here, we simply send you a magic link.</p>
+    
+    <h2>Alternative passwordless login mechanisms</h2>
+    <ul>
+      <li><span class="-u-fw-7">Passkeys. </span>Which rely on mostly physical authenticator devices like fingerprint scanners and ubikeys. The barrier to usage is hardware availability, which not all users can easily afford.</li>
+      <li><span class="-u-fw-7">Magic code. </span>This one relies on the same mechanism as magic links but users are forced to type the code into a login form before login. It allows users to easily grab the code from one device and login into on another device. However, when the user requests and logs in on the same device, the magic link is simply easier. My preferred approach is to use a shortened link for users that might have to copy the link manually on another device. Some may argue that the magic code is just better in that scenario.</li>
+      <li><span class="-u-fw-7">Secure Quick Reliable Login (SQRL). </span> This one's mechanism relies on a cryptographic key stored on the user's device. It takes some effort on the user to adopt it, hence, unless the user is forced to use your site, the barier to entry is not neglible.</li>
+      <li><span class="-u-fw-7">BrowserID. </span> Now dead. A proposal by Mozilla to make login with only your email provider a first-class authentication mechanism on the web. Once logged in to your email provider in the browser with one email address, you are can automatically log in to other sites with the same email address. No password needed. It was tragically sunset by Mozilla due to low adoption.</li>
+    </ul>
+  </section>
+</body>
+<script>
+function isUserLoggedIn(action) {
+  const req = new XMLHttpRequest();
+  req.addEventListener("loadend", e => action((e.target.response=='true') && (e.target.status==200)));
+  req.addEventListener("abort", e => action(false));
+  req.addEventListener("error", e => action(false));
+  req.addEventListener("timeout", e => action(false));
+  req.open("GET", "/app/is_logged_in");
+  req.send();
+}
+
+isUserLoggedIn((isLoggedIn) => {if(isLoggedIn) {window.location = '/home.html'}});
+
+window.addEventListener('load', (e) => {
+  document.body.addEventListener("link_send_ongoing", (ev) => {
+    let sending_link_status = document.querySelector('#sending_link_status');
+    sending_link_status.classList.remove('-u-d-none');
+    htmx.ajax('get', '/htmx/index_link_send_ongoing.htmx', '#sending_link_status');
+  });
+  
+  document.body.addEventListener("link_error", (ev) => {
+    let status_msg = document.querySelector('#login-status-msg');
+    status_msg.innerText= ev.detail.value;
+  });
+  
+  let trigger_ev = (new URL(window.location)).searchParams.get('trigger');
+  if(trigger_ev === 'link_expired') {
+    let sending_link_status = document.querySelector('#sending_link_status');
+    sending_link_status.classList.remove('-u-d-none');
+    htmx.ajax('get', '/htmx/login_link_expired.htmx', '#sending_link_status');
+  }
+  
+  if(trigger_ev === 'link_error') {
+    let sending_link_status = document.querySelector('#sending_link_status');
+    sending_link_status.classList.remove('-u-d-none');
+    htmx.ajax('get', '/htmx/login_link_error.htmx', '#sending_link_status');
+  }
+  
+  let loginSubmitBtn = document.querySelector('#login_submit');
+  loginSubmitBtn.addEventListener("click", (ev) => {
+    //~ ev.preventDefault();
+    let parent_form = ev.target.closest('form');
+    if(parent_form.checkValidity()) {
+      document.body.dispatchEvent(new Event("link_send_ongoing"));
+    }
+  });
+});
+</script>
+</html>

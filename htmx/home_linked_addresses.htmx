@@ -1,0 +1,6 @@
+<ul id="linked_addresses_container" class="-u-color-tropical_pool-9 -u-mt-0" style="list-style-type: none; padding-left: 0px;">
+  <?php foreach($user_addresses as $address): ?>
+  <li><span><?=$address?></span>&nbsp;<span title="Remove"><a hx-get="/app/unlink_address?address=<?=$address?>" hx-target="#linked_addresses_container" href="remove_email" ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="-u-w-4 default-indicator"><path d="M22,4h-5V2c0-1.103-.897-2-2-2h-6c-1.103,0-2,.897-2,2v2H2v1h2V21.5c0,1.378,1.121,2.5,2.5,2.5h11c1.379,0,2.5-1.122,2.5-2.5V5h2v-1ZM8,2c0-.551,.448-1,1-1h6c.552,0,1,.449,1,1v2H8V2Zm11,19.5c0,.827-.673,1.5-1.5,1.5H6.5c-.827,0-1.5-.673-1.5-1.5V5h14V21.5Zm-9-3.5h-1V10h1v8Zm5,0h-1V10h1v8Z"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="-u-w-3 -u-ml-1 -u-mr-1 hover:color-tropical_pool-11 -u-spinning active-indicator"><path d="M.415,12a12,12,0,0,1,23.17-4.364l-1.863.728A10,10,0,1,0,12.415,22a9.939,9.939,0,0,0,9.307-6.364l1.863.728A12,12,0,0,1,.415,12Z"/></svg></a></span></li>
+  <?php endforeach; ?>
+</ul>

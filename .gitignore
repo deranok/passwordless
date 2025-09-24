@@ -1,0 +1,12 @@
+*.db
+*.cache
+orm.php
+phpunit
+config.php
+ensign.html
+ensign.php
+images/
+keystore.js
+notes.md
+tests.php
+verify_from_js.php

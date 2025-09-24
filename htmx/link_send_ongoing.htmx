@@ -1,0 +1,1 @@
+<div id="sending_link_status" hx-swap-oob="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="-u-spinning -u-w-3"><path d="M.415,12a12,12,0,0,1,23.17-4.364l-1.863.728A10,10,0,1,0,12.415,22a9.939,9.939,0,0,0,9.307-6.364l1.863.728A12,12,0,0,1,.415,12Z"/></svg><span>&nbsp;Sending link</span></div>
